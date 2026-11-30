@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="跑酷课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <path d="M28 205h200" fill="none" stroke="#a5d6a7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M42 166h54v39H42zM163 143h51v62h-51z" fill="#ffffff" stroke="#2e7d32" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="113" cy="62" r="16" fill="#ffcc80" stroke="#ef6c00" stroke-width="6"/>
+  <path d="M111 81l-18 42 31 18 17 34M94 122l-28 12-19 30M108 96l30 19 28-8M128 141l-14 40 35 19" fill="none" stroke="#1565c0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="205" cy="55" r="29" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M192 55l9 9 18-20" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

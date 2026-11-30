@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="蹦床课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#f1f8ff"/>
+  <circle cx="128" cy="122" r="88" fill="#ffffff" stroke="#7fb5e8" stroke-width="8"/>
+  <path d="M48 174h160M64 174l32-48h64l32 48M80 126h96M96 126v-24h64v24" fill="none" stroke="#1668b2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="57" r="14" fill="#ffd7b5" stroke="#9b4f16" stroke-width="5"/>
+  <path d="M128 74l-18 28 22 12-10 30M126 80l28 10 18-10M110 102l-28 4M122 144l-24 16" fill="none" stroke="#9b4f16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="202" cy="46" r="25" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M190 46l8 8 17-19" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

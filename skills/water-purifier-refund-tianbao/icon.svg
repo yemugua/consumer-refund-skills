@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="净水器退款核查">
+  <rect width="128" height="128" rx="28" fill="#e8f7fb"/>
+  <path d="M64 18C53 35 36 52 36 72a28 28 0 0 0 56 0c0-20-17-37-28-54Z" fill="#1b9aaa"/>
+  <path d="M52 76c3 10 10 15 21 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="91" cy="90" r="24" fill="#fff" stroke="#1b9aaa" stroke-width="5"/>
+  <path d="M80 90h22M91 80v20" fill="none" stroke="#1b9aaa" stroke-width="5" stroke-linecap="round"/>
+</svg>

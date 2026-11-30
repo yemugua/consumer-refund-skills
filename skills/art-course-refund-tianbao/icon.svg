@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="美术课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff4e8"/>
+  <path d="M128 22l80 30v64c0 49-33 84-80 106-47-22-80-57-80-106V52z" fill="#b85c24"/>
+  <path d="M128 48c22 17 44 26 63 29-10 17-28 32-63 48-35-16-53-31-63-48 19-3 41-12 63-29z" fill="#fff8ef"/>
+  <circle cx="94" cy="85" r="7" fill="#e35d4f"/>
+  <circle cx="119" cy="74" r="7" fill="#f2bd3d"/>
+  <circle cx="145" cy="80" r="7" fill="#4c9d73"/>
+  <circle cx="166" cy="96" r="7" fill="#4d79bd"/>
+  <path d="M78 139c20-22 71-25 98-2 8 7 4 17-6 19-22 5-61 4-84-3-10-3-14-9-8-14z" fill="#fff8ef"/>
+  <circle cx="104" cy="145" r="7" fill="#e35d4f"/>
+  <circle cx="129" cy="141" r="7" fill="#f2bd3d"/>
+  <circle cx="153" cy="146" r="7" fill="#4c9d73"/>
+  <path d="M154 159l24 25 39-51" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

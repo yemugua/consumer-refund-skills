@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="陶艺课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#f6ece1"/>
+  <path d="M128 20l82 31v65c0 50-34 86-82 109-48-23-82-59-82-109V51z" fill="#7b3f28"/>
+  <path d="M82 83h92l-8 67c-2 17-16 29-33 29h-10c-17 0-31-12-33-29z" fill="#fff8ef"/>
+  <ellipse cx="128" cy="83" rx="46" ry="13" fill="#d99162"/>
+  <ellipse cx="128" cy="83" rx="34" ry="7" fill="#7b3f28"/>
+  <path d="M89 112c22 9 55 9 78 0M92 131c20 7 49 7 72 0" fill="none" stroke="#d99162" stroke-width="5"/>
+  <path d="M77 75c-17-20-13-38 1-47 12 16 12 32-1 47z" fill="#4c9d73"/>
+  <path d="M179 76c17-20 13-38-1-47-12 16-12 32 1 47z" fill="#4c9d73"/>
+  <circle cx="194" cy="187" r="29" fill="#4c9d73"/>
+  <path d="M181 187l9 9 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

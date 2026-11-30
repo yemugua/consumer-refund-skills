@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="花样滑冰课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#ede7f6"/>
+  <circle cx="126" cy="55" r="17" fill="#fff" stroke="#6a1b9a" stroke-width="7"/>
+  <path d="M126 74l-8 45 33 19M118 119l-43-20M121 108l42 3 27-28M118 119l-36 17" fill="none" stroke="#6a1b9a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 138l-30 52M151 138l32 43" fill="none" stroke="#6a1b9a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M72 199h28M160 190h31" stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="201" cy="199" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 199l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

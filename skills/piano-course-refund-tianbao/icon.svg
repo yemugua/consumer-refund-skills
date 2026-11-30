@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="钢琴课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#eef4ff"/>
+  <path d="M128 24l78 30v62c0 48-32 82-78 104-46-22-78-56-78-104V54z" fill="#3157c8"/>
+  <rect x="55" y="82" width="146" height="88" rx="12" fill="#fff"/>
+  <rect x="55" y="82" width="146" height="20" rx="10" fill="#dbe7ff"/>
+  <path d="M82 82v88M109 82v88M136 82v88M163 82v88M190 82v88" stroke="#3157c8" stroke-width="4"/>
+  <path d="M74 82v46M101 82v46M128 82v46M155 82v46M182 82v46" stroke="#172b57" stroke-width="15"/>
+  <circle cx="178" cy="190" r="30" fill="#20a878" stroke="#fff" stroke-width="6"/>
+  <path d="M163 190l10 10 21-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

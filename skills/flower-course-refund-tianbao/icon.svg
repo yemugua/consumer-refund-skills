@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="花艺退款核查">
+<rect width="128" height="128" rx="26" fill="#f5f3ff"/>
+<path d="M64 78V43" stroke="#3f6212" stroke-width="7" stroke-linecap="round"/>
+<path d="M62 61C42 61 34 48 35 36c17-1 28 8 27 25Z" fill="#84cc16"/>
+<path d="M66 53c0-18 10-29 26-29 1 17-9 29-26 29Z" fill="#22c55e"/>
+<path d="M44 77h40l-7 27H51Z" fill="#c084fc"/>
+<path d="M39 77h50" stroke="#7e22ce" stroke-width="7" stroke-linecap="round"/>
+<circle cx="96" cy="92" r="22" fill="#fff" stroke="#15803d" stroke-width="5"/>
+<path d="m85 92 7 7 15-17" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

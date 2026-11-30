@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">瑜伽课程卡退款核查</title>
+  <desc id="desc">莲花、课程卡与核查勾选组成的图标</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <circle cx="128" cy="122" r="82" fill="#ffffff" opacity="0.08"/>
+  <path d="M128 154C91 140 72 115 76 86c27 3 48 20 52 43 5-24 25-41 52-44 4 29-15 54-52 69z" fill="#99f6e4"/>
+  <path d="M128 154c-24-29-28-60-16-86 21 16 29 44 16 86zm0 0c25-29 29-60 17-86-22 16-30 44-17 86z" fill="#fff" opacity="0.92"/>
+  <path d="M128 154v-44" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+  <rect x="43" y="158" width="170" height="62" rx="14" fill="#fff"/>
+  <path d="M58 176h34" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M58 194h55" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="186" cy="188" r="21" fill="#ccfbf1"/>
+  <path d="m176 188 7 7 14-16" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="帆船课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M39 166h178l-27 35H66z" fill="#fff" stroke="#1565c0" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M128 48v118" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M118 63L57 145h61z" fill="#90caf9" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M139 78l54 67h-54z" fill="#fff" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M43 211c28-12 54-12 82 0s54 12 88 0" fill="none" stroke="#42a5f5" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

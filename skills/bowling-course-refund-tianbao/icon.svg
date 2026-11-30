@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="保龄球课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <circle cx="113" cy="139" r="69" fill="#3949ab" stroke="#1a237e" stroke-width="7"/>
+  <circle cx="91" cy="115" r="8" fill="#90caf9"/>
+  <circle cx="113" cy="104" r="8" fill="#90caf9"/>
+  <circle cx="134" cy="115" r="8" fill="#90caf9"/>
+  <path d="M65 196h101" fill="none" stroke="#795548" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

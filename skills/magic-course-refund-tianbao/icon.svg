@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="魔术课程退款核查">
+<rect width="128" height="128" rx="26" fill="#eef2ff"/>
+<path d="M27 47h74L64 20Z" fill="#4f46e5"/>
+<path d="M30 52h68v9H30Z" fill="#312e81"/>
+<path d="M36 65h56c-3 18-15 27-28 27S39 83 36 65Z" fill="#818cf8"/>
+<path d="m84 82 22-32" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+<circle cx="96" cy="94" r="22" fill="#fff" stroke="#15803d" stroke-width="5"/>
+<path d="m85 94 7 7 15-17" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

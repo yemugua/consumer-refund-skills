@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="帆板课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M66 190c30-21 61-21 91 0s61 21 91 0" fill="none" stroke="#0277bd" stroke-width="11" stroke-linecap="round"/>
+  <path d="M62 215c31-18 62-18 93 0s62 18 93 0" fill="none" stroke="#4fc3f7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 181l18-105 20 105z" fill="#fff" stroke="#1565c0" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M138 86V42" fill="none" stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M140 46c32 7 52 25 59 54-28-8-49-21-59-40z" fill="#ffcc80" stroke="#ef6c00" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M88 186l70-13" fill="none" stroke="#455a64" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

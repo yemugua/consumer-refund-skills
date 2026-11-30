@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="婚戒定制退订退款核查">
+  <rect width="128" height="128" rx="24" fill="#fff1f3"/>
+  <circle cx="64" cy="61" r="34" fill="none" stroke="#c2185b" stroke-width="12"/>
+  <path d="M47 24l9 17h16l9-17-17 18z" fill="#fff" stroke="#c2185b" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M56 41l8-9 8 9-8 12z" fill="#81d4fa" stroke="#1976d2" stroke-width="4"/>
+  <circle cx="99" cy="99" r="22" fill="#2e7d32" stroke="#fff1f3" stroke-width="5"/>
+  <path d="M89 99l7 7 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

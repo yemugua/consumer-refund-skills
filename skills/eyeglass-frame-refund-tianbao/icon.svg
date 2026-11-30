@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="眼镜框退款核查">
+  <rect width="128" height="128" rx="28" fill="#edf4ff"/>
+  <circle cx="35" cy="61" r="21" fill="none" stroke="#2457a6" stroke-width="7"/>
+  <circle cx="93" cy="61" r="21" fill="none" stroke="#2457a6" stroke-width="7"/>
+  <path d="M56 56q8-9 16 0M14 49l7-9M114 49l-7-9" fill="none" stroke="#183b56" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="100" cy="24" r="19" fill="#fff" stroke="#183b56" stroke-width="6"/>
+  <path d="M100 13a12 12 0 1 1-10 19M95 24l10 4-4 10" fill="none" stroke="#183b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

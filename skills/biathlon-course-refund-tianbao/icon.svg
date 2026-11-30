@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="冬季两项课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <path d="M21 205c56-20 151-20 214 0" fill="none" stroke="#b3e5fc" stroke-width="22" stroke-linecap="round"/>
+  <path d="M48 192L197 91M62 205L210 104" stroke="#ef6c00" stroke-width="9" stroke-linecap="round"/>
+  <path d="M55 188L40 168M64 196L49 176M185 93L171 72M195 101L181 80" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="125" cy="70" r="20" fill="#ffccbc" stroke="#d84315" stroke-width="5"/>
+  <path d="M111 99l31 2 22 47" fill="none" stroke="#d32f2f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 105L76 139M144 108l37 26" stroke="#ffccbc" stroke-width="11" stroke-linecap="round"/>
+  <path d="M75 139l-15 30M181 134l17 29" stroke="#455a64" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="207" cy="51" r="32" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M192 51l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

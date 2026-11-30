@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="婚宴退订核查">
+  <rect width="128" height="128" rx="28" fill="#7a3e65"/>
+  <path d="M27 38h74v58H27z" fill="#fff8f3"/>
+  <path d="M27 38h74v15H27z" fill="#efd2df"/>
+  <path d="M38 69h52M38 80h34" stroke="#7a3e65" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="91" cy="87" r="18" fill="#fff8f3" stroke="#d291aa" stroke-width="4"/>
+  <path d="M83 80l16 14M99 80l-16 14" stroke="#a84870" stroke-width="5" stroke-linecap="round"/>
+</svg>

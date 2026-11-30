@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="冰球课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M61 91c22-30 76-43 118-17l21 19-11 60-27 20-87-3-30-30z" fill="#fff" stroke="#1565c0" stroke-width="7"/>
+  <path d="M79 104h88M80 121h85M92 84v64M113 77v76M137 78v74M158 87v58" stroke="#1565c0" stroke-width="5"/>
+  <path d="M172 170l40 31" stroke="#795548" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="75" cy="199" rx="31" ry="13" fill="#263238"/>
+  <circle cx="200" cy="194" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M185 194l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

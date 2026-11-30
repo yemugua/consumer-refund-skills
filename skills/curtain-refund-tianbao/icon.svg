@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="窗帘定制退款核查">
+  <rect width="128" height="128" rx="24" fill="#eef2ff"/>
+  <path d="M26 22h76M36 22v82M92 22v82" fill="none" stroke="#4338ca" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40 26c10 10 16 40 16 76H32c8-35 8-59 8-76zm48 0c-10 10-16 40-16 76h24c-8-35-8-59-8-76z" fill="#c7d2fe" stroke="#4338ca" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="92" cy="90" r="20" fill="#fff" stroke="#dc2626" stroke-width="4"/>
+  <path d="M84 90h16M92 82v16" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+</svg>

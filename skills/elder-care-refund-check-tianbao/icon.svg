@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="养老机构退住退费核查">
+  <rect width="128" height="128" rx="28" fill="#edf7f4"/>
+  <path d="M34 55h60v49H34z" fill="#ffffff" stroke="#24766c" stroke-width="5"/>
+  <path d="M26 55l38-30 38 30" fill="#d8eee9" stroke="#24766c" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="64" cy="74" r="12" fill="#d8eee9" stroke="#24766c" stroke-width="4"/>
+  <path d="M48 96c3-12 29-12 32 0" fill="#d8eee9" stroke="#24766c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="104" cy="24" r="18" fill="#e8b44b"/>
+  <path d="M104 15v18m-6-12h12" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

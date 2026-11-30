@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="热水器退款核查">
+  <rect width="128" height="128" rx="28" fill="#E8F3FF"/>
+  <rect x="33" y="18" width="62" height="76" rx="18" fill="#FFFFFF" stroke="#246BFD" stroke-width="6"/>
+  <path d="M49 28h30M49 40h30" stroke="#74A7FF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="53" cy="72" r="7" fill="#246BFD"/>
+  <circle cx="76" cy="72" r="7" fill="#19A974"/>
+  <path d="M42 104h44" stroke="#246BFD" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="92" cy="96" r="24" fill="#19A974" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M83 97h18M92 88v18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+</svg>

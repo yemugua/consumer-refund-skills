@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="跆拳道课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <circle cx="112" cy="80" r="25" fill="#fff" stroke="#1b5e20" stroke-width="7"/>
+  <path d="M78 128l34-24 34 24 22 61H56z" fill="#fff" stroke="#1b5e20" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M78 151h68v18H78z" fill="#1b5e20"/>
+  <path d="M151 151l25-15 13 23-23 16z" fill="#1b5e20"/>
+  <path d="M88 189l-18 35M136 189l24 35" stroke="#1b5e20" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="194" cy="188" r="35" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M179 188l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

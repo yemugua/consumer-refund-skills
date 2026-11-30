@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="烘焙课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#f5ede3"/>
+  <circle cx="99" cy="28" r="12" fill="#e7b96b"/>
+  <path d="M31 67h57v19c0 16-12 28-28 28S31 102 31 86Z" fill="#fff" stroke="#8b5a35" stroke-width="4"/>
+  <path d="M32 72c7-9 14 9 21 0s14 9 21 0 11 6 14 1M29 86h61" fill="none" stroke="#d59a55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 49c-7-8 7-10 0-18M59 49c-7-8 7-10 0-18M75 49c-7-8 7-10 0-18" fill="none" stroke="#c9a27d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="99" cy="89" r="17" fill="#4c9d73" stroke="#fff" stroke-width="4"/>
+  <path d="m91 89 5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

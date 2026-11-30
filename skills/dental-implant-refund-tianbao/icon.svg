@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="种植牙退款核查">
+  <rect width="128" height="128" rx="28" fill="#e8f7f5"/>
+  <path d="M39 27c-9 0-15 7-15 18 0 16 7 26 13 39 4 9 8 17 14 17s10-8 14-17c6-13 13-23 13-39 0-11-6-18-15-18-5 0-8 2-12 2s-7-2-12-2z" fill="#fff" stroke="#16877e" stroke-width="5"/>
+  <path d="M45 55c9 7 29 7 38 0M64 41v29" fill="none" stroke="#16877e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="91" cy="91" r="24" fill="#fff" stroke="#d64b4b" stroke-width="5"/>
+  <path d="M80 91h22" stroke="#d64b4b" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="迷你仓寄存退租退款核查">
+  <rect width="256" height="256" rx="48" fill="#0f766e"/>
+  <path d="M52 102 128 48l76 54v104H52Z" fill="#f0fdfa"/>
+  <path d="M84 206v-88h88v88M84 146h88M84 176h88" fill="none" stroke="#0f766e" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M174 52v38h38" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="70" r="24" fill="#0f766e" stroke="#fbbf24" stroke-width="10"/>
+</svg>

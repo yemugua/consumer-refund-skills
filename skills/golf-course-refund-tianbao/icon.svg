@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="高尔夫课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#eef8ee"/>
+  <path d="M56 192c34-58 74-88 120-112" fill="none" stroke="#2e7d32" stroke-width="14" stroke-linecap="round"/>
+  <path d="M170 80V42l38 12-38 26z" fill="#43a047"/>
+  <ellipse cx="82" cy="196" rx="34" ry="12" fill="#c8e6c9"/>
+  <circle cx="74" cy="174" r="18" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M152 150l42-42 22 22-42 42-28 6z" fill="#f9a825" stroke="#8d6e63" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188 196l16 16 34-38" fill="none" stroke="#2e7d32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

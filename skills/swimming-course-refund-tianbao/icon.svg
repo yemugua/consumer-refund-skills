@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="游泳课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#e8f7ff"/>
+  <path d="M18 78c12-10 22 10 34 0s22 10 34 0 16-4 24 0v28H18z" fill="#38bdf8"/>
+  <path d="M18 94c12-10 22 10 34 0s22 10 34 0 16-4 24 0" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>
+  <rect x="29" y="22" width="70" height="48" rx="10" fill="#fff" stroke="#0284c7" stroke-width="4"/>
+  <path d="M42 38h44M42 50h25" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="91" cy="85" r="19" fill="#fff" stroke="#0284c7" stroke-width="4"/>
+  <path d="M81 85l7 7 14-15" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

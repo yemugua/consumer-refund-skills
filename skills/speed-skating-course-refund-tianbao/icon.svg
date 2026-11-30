@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="速度滑冰课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <ellipse cx="125" cy="181" rx="91" ry="23" fill="#e1f5fe" stroke="#81d4fa" stroke-width="5"/>
+  <circle cx="126" cy="75" r="22" fill="#ffccbc" stroke="#d84315" stroke-width="5"/>
+  <path d="M105 104l44 1 26 51" fill="none" stroke="#1565c0" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M99 111l-36 43M151 114l45 29" stroke="#ffccbc" stroke-width="12" stroke-linecap="round"/>
+  <path d="M105 149l-46 40M159 150l35 37" stroke="#37474f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M50 191l55 1M176 190l42-1" stroke="#263238" stroke-width="7" stroke-linecap="round"/>
+  <path d="M53 85h36M57 96h24M180 76h30M188 87h18" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="207" cy="52" r="31" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M192 52l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

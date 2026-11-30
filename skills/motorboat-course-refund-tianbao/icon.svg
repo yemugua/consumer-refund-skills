@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="摩托艇课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e0f7fa"/>
+  <path d="M25 176c35-20 70-20 105 0s70 20 105 0M30 205c34-18 68-18 102 0s68 18 102 0" fill="none" stroke="#00838f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M49 153l119-25 39 33-25 24H72z" fill="#fff" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 151l25-35h49l20 28" fill="#ef6c00" stroke="#bf360c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M106 119l17-18 23 19" fill="none" stroke="#455a64" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

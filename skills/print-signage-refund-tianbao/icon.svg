@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="标牌印刷制作退订退款核查">
+  <rect width="128" height="128" rx="28" fill="#173F5F"/>
+  <path d="M29 31h55a8 8 0 0 1 8 8v43H57v10H45V82H29a8 8 0 0 1-8-8V39a8 8 0 0 1 8-8Z" fill="#F3F6F8"/>
+  <path d="M35 45h42M35 57h31M35 69h23" stroke="#3CAEA3" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="94" cy="91" r="23" fill="#F6AE2D"/>
+  <path d="M84 81h23v20H88c0-8 2-14 8-20h-12" fill="none" stroke="#173F5F" stroke-width="5" stroke-linejoin="round"/>
+</svg>

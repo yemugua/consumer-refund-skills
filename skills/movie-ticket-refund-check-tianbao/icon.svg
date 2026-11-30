@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="电影票退款核查">
+  <rect width="128" height="128" rx="24" fill="#4338ca"/>
+  <rect x="20" y="28" width="88" height="72" rx="8" fill="#eef2ff"/>
+  <rect x="20" y="28" width="16" height="72" rx="6" fill="#a5b4fc"/>
+  <path d="M30 43h-8M30 59h-8M30 75h-8M30 91h-8" stroke="#4338ca" stroke-width="4"/>
+  <circle cx="61" cy="58" r="17" fill="#c7d2fe"/>
+  <path d="M58 47l19 11-19 11z" fill="#4338ca"/>
+  <path d="M48 84h37" stroke="#6366f1" stroke-width="5" stroke-linecap="round"/>
+  <path d="M91 15a22 22 0 0 1 17 31" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M99 35h14v14" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

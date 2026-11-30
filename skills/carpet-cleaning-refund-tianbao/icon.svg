@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">地毯清洗退款核查</title>
+  <rect width="128" height="128" rx="24" fill="#e8f4f1"/>
+  <path d="M24 43h80v52H24z" fill="#ffffff" stroke="#227a68" stroke-width="5"/>
+  <path d="M35 55h58M35 69h43M35 83h52" stroke="#65aa98" stroke-width="5" stroke-linecap="round"/>
+  <path d="M91 17c-9 11-7 17 0 20 7-3 9-9 0-20z" fill="#e59b43"/>
+  <circle cx="88" cy="45" r="5" fill="#227a68"/>
+  <path d="m99 55 8 8m0-8-8 8" stroke="#c25353" stroke-width="5" stroke-linecap="round"/>
+</svg>

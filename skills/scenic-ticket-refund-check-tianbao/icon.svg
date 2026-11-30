@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="景区门票退款核查">
+  <rect width="128" height="128" rx="24" fill="#0f766e"/>
+  <path d="M22 49l18-22 18 22 18-22 30 34H22z" fill="#ccfbf1"/>
+  <path d="M25 59h78v11H25z" fill="#99f6e4"/>
+  <path d="M36 84a25 25 0 0 1 42-25" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M70 47h17v17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="78" width="60" height="27" rx="5" fill="#fef3c7"/>
+  <path d="M34 88h60" stroke="#d97706" stroke-width="3" stroke-dasharray="5 4"/>
+</svg>

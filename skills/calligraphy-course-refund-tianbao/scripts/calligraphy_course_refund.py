@@ -1,0 +1,674 @@
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+CORE_FIELDS = ("问题描述", "服务类型", "订单状态", "已付款")
+COST_FIELDS = ("入会费", "书法测评费", "书法课费", "集训课费", "小班课费", "一对一费", "书法材料费", "教材费")
+EXTRA_COSTS = ("预约爽约费", "迟到费", "取消手续费", "升级费", "补差价", "停课费", "转班费", "教材押金", "装裱费", "平台服务费")
+DATE_FIELDS = ("下单日", "预约日", "入班评估日", "书法测评日", "开卡日", "首次书法课日", "首次集训课日", "首次小班课日", "首次一对一课日", "书法材料领取日", "作品交付日", "教材领取日", "作品归还日", "装裱日", "考级日", "比赛活动日", "停课申请日", "停课生效日", "转班申请日", "转班生效日", "复课日", "到期日", "取消申请日", "承诺退款日", "实际退款日")
+CLASS_DATES = ("首次书法课日", "首次集训课日", "首次小班课日", "首次一对一课日")
+COUNT_FIELDS = ("计费数量", "已用次数", "剩余次数", "赠送次数", "停课期间到课次数", "停课天数", "实际停课天数", "延期天数", "请假次数", "补课次数", "书法材料数量", "已退书法材料数量", "装裱次数")
+EVIDENCE_FIELDS = ("服务订单", "服务协议", "付款流水", "会员卡明细", "预约记录", "到馆记录", "入班评估记录", "书法测评记录", "书法课签到", "集训课签到", "小班签到", "一对一确认", "书法材料记录", "作品交付记录", "教材领用记录", "作品归还记录", "装裱记录", "考级报名记录", "比赛活动确认", "停课申请", "停课确认", "转班申请", "转班确认", "复课记录", "停课期间签到", "退费方案", "退款流水", "沟通记录", "收费明细", "平台规则", "押金凭证", "课程表", "门店通知", "请假记录", "补课记录", "考级比赛确认")
+NEG_WORDS = ("没有", "未", "无", "缺", "否", "不", "待", "未知")
+ALIASES = {
+    "机构": ("书法培训机构", "画室", "培训中心", "门店", "平台", "商家", "服务商"),
+    "订单号": ("会员卡号", "课程订单号", "合同编号"),
+    "服务类型": ("课程类型", "培训类型", "项目名称", "服务项目"),
+    "订单状态": ("会员卡状态", "课程进度", "服务进度"),
+    "卡类型": ("会员卡类型", "课程卡类型", "套餐类型"),
+    "退订原因": ("退费原因", "取消原因", "争议原因"),
+    "退费规则": ("课程退费条款", "会员卡退费条款", "退卡条款", "退款条款原文", "退费规则（原文）"),
+    "页面退货规则": ("退款规则原文", "页面退费规则"),
+    "已付款": ("累计付款", "累计已付款", "实付金额", "已付款（累计）"),
+    "已退款": ("退款金额", "已退课程费"),
+    "机构扣款": ("机构主张扣款", "商家扣款", "场馆扣款"),
+    "规则扣款": ("约定扣款", "合同应扣", "规则约定扣款"),
+    "页面显示应退": ("页面应退", "退款页面金额"),
+    "定金已付": ("课程定金", "已付定金", "订金已付", "预付款"),
+    "卡面金额": ("会员卡金额", "课程卡面值"),
+    "卡余额": ("会员卡余额", "次卡余额"),
+    "已用次数": ("已消费次数", "已使用次数", "已完成次数", "已上课次数"),
+    "剩余次数": ("剩余课程次数", "剩余课时"),
+    "计费数量": ("计价数量", "购买次数", "套餐次数", "总课时"),
+    "计费单位": ("计价单位", "收费单位"),
+    "计费单价": ("单次价格", "课时单价", "单价"),
+    "入会费": ("入籍费", "注册费"),
+    "书法测评费": ("入班测试费", "水平测试费", "测评费", "试听测评费", "书法能力测评费"),
+    "书法课费": ("书法课程费", "少儿书法费", "成人书法费"),
+    "集训课费": ("集训课程费", "书法集训费", "集训费"),
+    "小班课费": ("小班培训费", "精品课费"),
+    "一对一费": ("一对一课费", "一对一课程费"),
+    "书法材料费": ("书法材料费", "书法材料款", "书法材料费", "材料包费"),
+    "教材费": ("教材费", "教材使用费", "教材领用费"),
+    "停课费": ("停课费", "冻结费"),
+    "转班费": ("转班费", "转组费", "转培训班费"),
+    "补差价": ("升级补差价", "转课补差价", "以旧换新补差价"),
+    "预约爽约费": ("爽约费", "缺席扣款", "未到馆扣款"),
+    "迟到费": ("迟到扣款", "超时等待费"),
+    "取消手续费": ("取消费", "退订手续费"),
+    "升级费": ("课程升级费", "升卡费"),
+    "押金": ("会员卡押金", "课程押金", "教材押金"),
+    "教材押金": ("教材押金", "教材领用保证金", "教材保证金"),
+    "装裱费": ("装裱费", "装框费", "装裱服务费"),
+    "平台服务费": ("平台费", "渠道费", "技术服务费"),
+    "停课期间到课次数": ("停课到课次数", "冻结期间上课次数"),
+    "停课天数": ("申请停课天数", "冻结天数"),
+    "实际停课天数": ("实际冻结天数", "实际停课天数"),
+    "延期天数": ("顺延天数", "有效期延长天数"),
+    "请假次数": ("请假扣次", "请假次数"),
+    "补课次数": ("补课安排次数", "补课次数"),
+    "书法材料数量": ("材料包数量", "书法材料件数", "书法材料套数", "书法材料数量"),
+    "已退书法材料数量": ("已退回书法材料数量", "退回书法材料数量", "已退书法材料数量"),
+    "装裱次数": ("书法装裱次数", "装框次数"),
+    "会员卡明细": ("次卡明细", "期限卡明细", "课程卡明细"),
+    "入班评估记录": ("入班评估", "能力评估记录"),
+    "书法测评记录": ("书法测评", "水平测试记录", "测评记录", "书法能力测评记录"),
+    "书法课签到": ("书法出勤", "书法课程签到", "少儿书法签到", "成人书法签到"),
+    "集训课签到": ("集训出勤", "书法集训签到", "集训课程签到"),
+    "小班签到": ("小班出勤", "小班课记录"),
+    "一对一确认": ("一对一预约确认", "一对一服务记录"),
+    "停课申请": ("停课申请记录", "冻结申请"),
+    "停课确认": ("停课确认记录", "冻结确认"),
+    "转班申请": ("转班申请记录", "转组申请"),
+    "转班确认": ("转班确认记录", "转组确认"),
+    "停课期间签到": ("冻结期间出勤", "停课期间出勤记录"),
+    "书法材料记录": ("书法材料记录", "书法材料合同", "书法材料销售单", "书法材料单"),
+    "作品交付记录": ("作品交接记录", "交付验收记录", "作品交付单"),
+    "教材领用记录": ("教材领用记录", "教材领用合同", "教材借用协议"),
+    "作品归还记录": ("作品退回单", "书法材料退回记录", "材料归还记录"),
+    "装裱记录": ("书法装裱记录", "装框记录", "装裱服务单"),
+    "考级报名记录": ("考级记录", "考级确认", "考级缴费记录"),
+    "比赛活动确认": ("比赛确认", "比赛报名记录", "演出活动确认"),
+    "考级比赛确认": ("考级比赛记录", "比赛确认", "活动确认"),
+    "押金凭证": ("押金收据", "押金退还记录"),
+    "门店通知": ("闭店通知", "搬迁通知", "停业通知"),
+    "服务协议": ("课程服务协议", "会员卡协议", "服务合同"),
+    "收费明细": ("扣款明细", "收费清单"),
+}
+
+
+def norm(value):
+    return re.sub(r"\s+", "", str(value or "")).strip().lower()
+
+
+def filled(value):
+    text = norm(value).strip("（）()【】[]")
+    return bool(text) and text not in ("未填", "无", "没有", "未知", "不适用", "无需", "待核对")
+
+
+def field_name(value):
+    return re.sub(r"[（(][^）)]*[）)]", "", re.sub(r"^\d+[.、)]\s*", "", norm(value)))
+
+
+def get_text(fields, name):
+    for key, value in fields.items():
+        if field_name(key) == field_name(name):
+            return value
+    for alias in ALIASES.get(name, (name,)):
+        for key, value in fields.items():
+            if field_name(key) == field_name(alias):
+                return value
+    return ""
+
+
+def parse_input(path):
+    if not path or not os.path.isfile(path):
+        return {}
+    with open(path, "r", encoding="utf-8-sig", errors="replace") as handle:
+        lines = handle.read().splitlines()
+    fields, current = {}, None
+    for line in lines:
+        text = line.strip()
+        if text.startswith("|") and text.endswith("|"):
+            cells = [item.strip() for item in text.strip("|").split("|")]
+            if len(cells) >= 2 and norm(cells[0]) not in ("---", "项目", "字段", "费用项目", "节点", "证据"):
+                key = re.sub(r"^\d+[.、)]\s*", "", cells[0])
+                if (filled(cells[1]) or norm(cells[1]) in ("不适用", "无需")) and norm(cells[1]) not in ("内容", "填写", "金额", "日期", "状态", "数量"):
+                    fields[key] = cells[1]
+            continue
+        match = re.match(r"^([^:：]{1,30})\s*[:：]\s*(.*)$", text)
+        if match:
+            current = re.sub(r"^\d+[.、)]\s*", "", match.group(1).strip())
+            fields[current] = match.group(2).strip()
+        elif text.startswith("-") and current:
+            fields[current] += "；" + text.lstrip("- ").strip()
+    return fields
+
+
+CN_DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def parse_money(value):
+    text = norm(value).replace(",", "").replace("，", "")
+    if any(word in text for word in ("未知", "待定", "没有", "约", "左右", "年", "月", "日")):
+        return None
+    if any(word in text for word in ("万一", "万般")) and not any(word in text for word in ("元", "块", "人民币")):
+        return None
+    text = text.translate(str.maketrans({"壹": "一", "贰": "二", "叁": "三", "肆": "四", "伍": "五", "陆": "六", "柒": "七", "捌": "八", "玖": "九", "拾": "十", "佰": "百", "仟": "千"}))
+    if re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text):
+        return float(text)
+    chinese_number = bool(re.search(r"[零〇一二两三四五六七八九十百千万亿]", text))
+    match = re.search(r"([-+]?\d+(?:\.\d+)?)\s*(?:元|块|角|分)", text)
+    if match and not chinese_number:
+        amount = float(match.group(1))
+        tail = re.search(r"(\d+)\s*[角](?:\s*(\d+)\s*分)?", text)
+        if tail:
+            amount = int(match.group(1)) + int(tail.group(1)) / 10 + (int(tail.group(2)) / 100 if tail.group(2) else 0)
+        loose = re.search(r"\d+\s*(?:元|块)\s*([0-9])\s*$", text)
+        if loose:
+            amount = float(match.group(1)) + int(loose.group(1)) / 10
+        return amount
+    if not chinese_number:
+        return None
+    if not re.search(r"[万千百亿]", text) and not re.search(r"[元块角分]", text):
+        return None
+    negative = "-" in text or "负" in text
+    compact = re.sub(r"人民币|元|块|整|圆|负|[-+]", "", text)
+    compact = re.sub(r"([0-9])(?=[万千百十亿])", lambda hit: "零一二三四五六七八九"[int(hit.group(1))], compact)
+    fraction = re.search(r"([零〇一二两三四五六七八九])角(?:([零〇一二两三四五六七八九])分)?", compact)
+    decimal = 0.0
+    if fraction:
+        decimal = CN_DIGITS[fraction.group(1)] / 10 + (CN_DIGITS[fraction.group(2)] / 100 if fraction.group(2) else 0)
+        compact = compact[:fraction.start()]
+    match = re.search(r"[零〇一二两三四五六七八九十百千万亿]+", compact)
+    if not match:
+        return None
+    body = match.group(0)
+    total, section, number = 0.0, 0, 0
+    for char in body:
+        if char in CN_DIGITS:
+            number = CN_DIGITS[char]
+        elif char in ("十", "百", "千"):
+            section += (number or 1) * (10 if char == "十" else 100 if char == "百" else 1000)
+            number = 0
+        elif char in ("万", "億", "亿"):
+            section += number
+            total += (section or 1) * (100000000 if char in ("億", "亿") else 10000)
+            section, number = 0, 0
+    amount = total + section + number
+    if total and number and not section and len(body) >= 2 and body[-2] in ("万", "亿") and (len(body) < 3 or body[-3] not in ("零", "〇")):
+        amount = total + number * 1000
+    return -(amount + decimal) if negative else amount + decimal
+
+
+def parse_number(value):
+    text = norm(value)
+    if any(word in text for word in ("未知", "待定", "约", "左右", "没有")):
+        return None
+    match = re.search(r"[-+]?\d+(?:\.\d+)?", text)
+    return float(match.group(0)) if match else None
+
+
+def parse_count(value):
+    text = norm(value)
+    number = parse_number(value)
+    if number is None and text in ("十", "二十", "三十", "四十", "五十", "六十", "七十", "八十", "九十"):
+        return {"十": 10, "二十": 20, "三十": 30, "四十": 40, "五十": 50, "六十": 60, "七十": 70, "八十": 80, "九十": 90}[text]
+    if number is None and re.search(r"[零〇一二两三四五六七八九十百千万亿]", text):
+        number = parse_money(value)
+    return int(number) if number is not None and float(number).is_integer() else number
+
+
+def parse_date(value):
+    match = re.search(r"(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})", str(value or "").strip())
+    if not match:
+        return None
+    try:
+        return datetime.date(*map(int, match.groups()))
+    except ValueError:
+        return None
+
+
+def service_kind(value):
+    text = norm(value)
+    if any(word in text for word in ("混合", "组合", "综合")):
+        return "书法混合课程"
+    if any(word in text for word in ("集训", "集训课")):
+        return "书法集训课程"
+    if "一对一" in text:
+        return "书法一对一课程"
+    if "小班" in text:
+        return "书法小班课"
+    if any(word in text for word in ("硬笔", "铅笔字", "钢笔字")):
+        return "硬笔书法课"
+    if any(word in text for word in ("软笔", "毛笔")):
+        return "软笔书法课"
+    if any(word in text for word in ("成人", "成人书法")):
+        return "成人书法课"
+    if any(word in text for word in ("少儿", "儿童", "青少年", "亲子")):
+        return "少儿书法课"
+    if any(word in text for word in ("体验", "试课")):
+        return "书法体验课"
+    return "其他书法课程"
+
+
+def card_kind(value):
+    text = norm(value)
+    for label, words in (("一对一包", ("一对一包", "一对一次卡")), ("期限卡", ("期限卡", "年卡", "月卡", "季卡", "有效期")),
+                         ("次卡", ("次卡", "课时卡", "次数卡")), ("体验课", ("体验", "试课", "单次体验")),
+                         ("家庭卡", ("家庭卡", "亲子卡", "亲子套餐"))):
+        if any(word in text for word in words):
+            return label
+    return "未明确"
+
+
+def order_state(value):
+    text = norm(value)
+    for label, words in (("已取消", ("取消", "退订")), ("已退款/待核对", ("已退款", "退款完成")), ("已结束", ("已结束", "到期", "结课")),
+                         ("已停课", ("停课", "停课", "冻结")), ("已转班", ("转班", "转组", "已转让")), ("已开卡", ("已开卡", "使用中", "生效")),
+                         ("已预约/待开卡", ("预约", "待开卡", "未开卡"))):
+        if any(word in text for word in words):
+            return label
+    return "未明确"
+
+
+def reason_kind(value):
+    text = norm(value)
+    if any(word in text for word in ("收费", "扣款", "差价", "升级", "续卡", "押金")):
+        return "收费争议/额外扣款"
+    if any(word in text for word in ("爽约", "迟到", "改期", "预约取消", "取消")):
+        return "预约取消/爽约"
+    if any(word in text for word in ("教练", "老师", "更换", "转让", "转班")):
+        return "教练变更/转班争议"
+    if any(word in text for word in ("健康", "安全", "受伤", "疼痛", "不适")):
+        return "健康或安全顾虑"
+    if any(word in text for word in ("闭店", "停业", "跑路", "搬迁")):
+        return "门店停业/搬迁"
+    if any(word in text for word in ("退订", "退卡", "不要了", "退费")):
+        return "取消退订/转班"
+    return "未明确"
+
+
+def rule_kind(value):
+    text = norm(value)
+    if "全退" in text or "全额退" in text:
+        for label, words in (("未开卡全退", ("未开卡", "开卡前", "开卡前全退")), ("未使用全退", ("未使用", "未上课", "使用前"))):
+            if any(word in text for word in words):
+                return label
+    for label, words in (("剩余次数退", ("剩余次数", "剩余课时", "按次退")), ("有效期卡按剩余天数退", ("剩余天数", "按天退", "有效期折算")),
+                         ("停课期间不扣次", ("停课期间不扣", "冻结期间不扣", "停课不扣次")), ("请假不扣次", ("请假不扣次", "请假不扣课时", "请假顺延")),
+                         ("提前取消免费退", ("提前取消", "开始前取消", "免费退")),
+                         ("爽约扣款", ("爽约", "未到馆", "缺席扣")), ("转班手续费", ("转班手续费", "转组手续费", "转让手续费")),
+                         ("按已发生费用结算", ("已发生费用", "实际费用", "已上课", "按进度")), ("门店停业余额退", ("闭店", "停业", "搬迁退")),
+                         ("协商扣款", ("协商", "扣款", "违约金", "手续费"))):
+        if any(word in text for word in words):
+            return label
+    return "需核对原文"
+
+
+def rule_kinds(value):
+    text = norm(value)
+    rules = []
+    for clause in re.split(r"[；;。\n]+", text):
+        label = rule_kind(clause)
+        if label != "需核对原文" and label not in rules:
+            rules.append(label)
+    return rules or [rule_kind(text)]
+
+
+def evidence_state(value):
+    text = norm(value)
+    if not text or text in ("不适用", "无需"):
+        return None
+    return False if text.startswith("待") or any(word in text for word in NEG_WORDS) else True
+
+
+def empty_result():
+    return {"结论": "待补正", "服务类型": "未明确", "卡类型": "未明确", "订单状态": "未明确", "退订原因": "未明确", "退费规则": "未明确", "适用规则": [],
+            "待补正": [], "重大问题": [], "风险": [], "日期": {}, "金额": {}, "费用": {}, "证据": {}}
+
+
+def money(value):
+    return "未填" if value is None else "¥%.2f" % value
+
+
+def mask_order(value):
+    text = str(value or "").strip()
+    if not text:
+        return "（未填）"
+    return text[:2] + "***" + text[-3:] if len(text) > 6 else text[:1] + "***" + text[-1:]
+
+
+def analyze(fields, base_date):
+    result = empty_result()
+    invalid = []
+    for name in CORE_FIELDS:
+        if not filled(get_text(fields, name)):
+            result["待补正"].append(name)
+    if result["待补正"]:
+        return result
+    result["服务类型"] = service_kind(get_text(fields, "服务类型"))
+    result["卡类型"] = card_kind(get_text(fields, "卡类型"))
+    result["订单状态"] = order_state(get_text(fields, "订单状态"))
+    result["退订原因"] = reason_kind(get_text(fields, "退订原因"))
+    rule_text = get_text(fields, "退费规则") or get_text(fields, "页面退货规则")
+    result["退费规则"] = rule_kind(rule_text)
+    result["适用规则"] = rule_kinds(rule_text)
+    rules = result["适用规则"]
+    amounts = {}
+    for name in ("已付款", "已退款", "定金已付", "机构扣款", "规则扣款", "页面显示应退", "卡面金额", "卡余额", "计费单价") + COST_FIELDS + EXTRA_COSTS:
+        raw, value = get_text(fields, name), None
+        uncertain = any(word in norm(raw) for word in ("未知", "待定"))
+        if raw and not uncertain:
+            value = parse_money(raw)
+            if value is None or value < 0:
+                invalid.append(name)
+        amounts[name] = None if uncertain else value
+    counts = {}
+    for name in COUNT_FIELDS:
+        raw = get_text(fields, name)
+        uncertain = any(word in norm(raw) for word in ("未知", "待定", "待核对"))
+        value = parse_count(raw) if raw else None
+        if raw and not uncertain and (value is None or value < 0):
+            invalid.append(name)
+        if raw and not uncertain and value is not None and name in ("计费数量", "已用次数", "剩余次数", "赠送次数", "停课期间到课次数", "书法材料数量", "已退书法材料数量") and not float(value).is_integer():
+            invalid.append(name)
+        counts[name] = None if uncertain else value
+    dates = {}
+    for name in DATE_FIELDS:
+        raw = get_text(fields, name)
+        value = parse_date(raw) if raw else None
+        if raw and value is None:
+            invalid.append(name)
+        dates[name] = value
+    if invalid:
+        result["待补正"] = sorted(set(result["待补正"] + invalid))
+        return result
+    if amounts["已付款"] is None or amounts["已付款"] <= 0:
+        result["待补正"].append("已付款需为正数")
+        return result
+    paid, refunded, claimed = amounts["已付款"], amounts["已退款"] or 0.0, amounts["机构扣款"]
+    unreturned = round(paid - refunded, 2)
+    pending = max(0.0, round(unreturned - claimed, 2)) if claimed is not None else None
+    rule_gap = max(0.0, round(claimed - amounts["规则扣款"], 2)) if claimed is not None and amounts["规则扣款"] is not None else None
+    display_gap = max(0.0, round(pending - amounts["页面显示应退"], 2)) if pending is not None and amounts["页面显示应退"] is not None else None
+    quantity, used, remaining = counts["计费数量"], counts["已用次数"], counts["剩余次数"]
+    count_gap = abs(round(quantity - used - remaining, 2)) if all(value is not None for value in (quantity, used, remaining)) else None
+    estimate = round(quantity * amounts["计费单价"], 2) if quantity is not None and amounts["计费单价"] is not None else None
+    frozen, actual_frozen, extended = counts["停课天数"], counts["实际停课天数"], counts["延期天数"]
+    freeze_gap = abs(round(frozen - actual_frozen, 2)) if frozen is not None and actual_frozen is not None else None
+    extension_gap = abs(round(extended - actual_frozen, 2)) if extended is not None and actual_frozen is not None else None
+    equipment_count, returned_equipment = counts["书法材料数量"], counts["已退书法材料数量"]
+    equipment_outstanding = max(0, round(equipment_count - returned_equipment, 2)) if equipment_count is not None and returned_equipment is not None else None
+    original_days = (dates["到期日"] - dates["开卡日"]).days + 1 if dates["到期日"] and dates["开卡日"] else None
+    remaining_days = max(0, min(original_days, (dates["到期日"] - base_date).days + 1)) if original_days and dates["到期日"] else None
+    day_reference = round(paid / original_days * remaining_days, 2) if result["卡类型"] == "期限卡" and original_days and remaining_days is not None else None
+    cost_total = round(sum(amounts[name] or 0.0 for name in COST_FIELDS), 2)
+    result["金额"] = {"已付款": paid, "已退款": amounts["已退款"], "现金未退": unreturned, "定金已付": amounts["定金已付"], "机构扣款": claimed,
+                      "规则扣款": amounts["规则扣款"], "按机构方案尚待退": pending, "页面显示应退": amounts["页面显示应退"],
+                      "卡面金额": amounts["卡面金额"], "卡余额": amounts["卡余额"], "规则扣款差额": rule_gap,
+                      "页面应退差额": display_gap, "扣款超费用参考": max(0.0, round(claimed - cost_total, 2)) if claimed is not None else None}
+    result["费用"] = {name: amounts[name] for name in COST_FIELDS + EXTRA_COSTS}
+    result["费用"].update({"八项费用参考合计": cost_total, "报价测算": estimate, "计费数量": quantity, "计费单价": amounts["计费单价"],
+                           "已用次数": used, "剩余次数": remaining, "赠送次数": counts["赠送次数"], "次数差额": count_gap,
+                           "停课期间到课次数": counts["停课期间到课次数"], "停课天数": frozen, "实际停课天数": actual_frozen,
+                           "停课天数差额": freeze_gap, "延期天数": extended, "延期天数差额": extension_gap,
+                           "请假次数": counts["请假次数"], "补课次数": counts["补课次数"],
+                           "书法材料数量": equipment_count, "已退书法材料数量": returned_equipment, "未退书法材料数量": equipment_outstanding, "装裱次数": counts["装裱次数"],
+                           "原始有效天数": original_days, "基准日剩余天数": remaining_days, "剩余天数金额参考": day_reference})
+    result["日期"] = {name: value.isoformat() if value else None for name, value in dates.items()}
+    major, risks = result["重大问题"], result["风险"]
+    if unreturned < 0:
+        major.append("已退款超过累计已付款 %.2f 元，需核对付款与退款口径" % -unreturned)
+    if claimed is not None and claimed > unreturned:
+        major.append("机构扣款超过现金未退 %.2f 元" % round(claimed - unreturned, 2))
+    if rule_gap:
+        major.append("机构扣款超过规则约定扣款 %.2f 元" % rule_gap)
+    if dates["承诺退款日"] and base_date > dates["承诺退款日"] and pending is not None and pending > 0:
+        major.append("超过承诺退款日期仍有未处理现金余额 %.2f 元" % pending)
+    if display_gap:
+        risks.append("页面显示应退低于按机构方案核算余额 %.2f 元" % display_gap)
+    cost_over = result["金额"]["扣款超费用参考"]
+    if cost_over:
+        risks.append("机构扣款高于已填八项费用参考 %.2f 元" % cost_over)
+    if count_gap:
+        risks.append("次数台账与计费次数相差 %g 次，需核对赠送、冻结、有效期和转班" % count_gap)
+    if freeze_gap:
+        risks.append("填报停课天数与实际停课天数相差 %g 天" % freeze_gap)
+    if extension_gap:
+        risks.append("填报延期天数与实际停课天数相差 %g 天，需核对有效期顺延" % extension_gap)
+    if equipment_outstanding:
+        risks.append("尚有 %g 套书法材料未退回，需核对书法材料、交付、归还、损坏和教材费用" % equipment_outstanding)
+    if equipment_count and returned_equipment is None:
+        risks.append("已填书法材料数量但未填已退书法材料数量，不能据此推定书法材料已归还")
+    if equipment_outstanding and not dates["作品交付日"]:
+        risks.append("尚有书法材料未退回但未填作品交付日，需核对书法材料、交付和归还事实")
+    if dates["作品交付日"] and not amounts["书法材料费"] and not equipment_count:
+        risks.append("已填作品交付日但无书法材料费或书法材料数量，需核对交易与套餐归属")
+    if dates["作品归还日"] and not dates["作品交付日"] and not dates["教材领取日"]:
+        risks.append("已填作品归还日但无作品交付日或教材领取日，需核对归还标的和来源")
+    if amounts["书法材料费"] and not dates["作品交付日"]:
+        risks.append("已填书法材料费但未填作品交付日，需核对未交付、已交付及合同拆分状态")
+    if amounts["教材费"] and not dates["作品归还日"]:
+        risks.append("已填教材费但未填作品归还日，需核对领用、归还和费用截止日")
+    if counts["装裱次数"] and not dates["装裱日"]:
+        risks.append("已填装裱次数但无装裱日，需核对装裱记录与收费")
+    if original_days is not None and original_days <= 0:
+        major.append("到期日不晚于开卡日，需核对会员卡有效口径")
+    if amounts["定金已付"]:
+        risks.append("定金属于累计已付款的组成部分，不额外加计")
+    if amounts["卡余额"]:
+        risks.append("卡余额不直接加计现金，需另按会员卡明细核对退卡或结转规则")
+    if counts["赠送次数"]:
+        risks.append("赠送次数不自动折算现金，需核对套餐与有效期")
+    for name in EXTRA_COSTS:
+        if amounts[name]:
+            risks.append("已填%s，需核对收费依据、实际服务、授权与扣款路径" % name)
+    for name, date_name in (("书法课费", "首次书法课日"), ("集训课费", "首次集训课日"), ("小班课费", "首次小班课日"), ("一对一费", "首次一对一课日"),
+                            ("书法测评费", "书法测评日"), ("书法材料费", "书法材料领取日"), ("教材费", "教材领取日"), ("停课费", "停课生效日"), ("转班费", "转班生效日"),
+                            ("装裱费", "装裱日"), ("预约爽约费", "预约日"), ("迟到费", "预约日")):
+        if amounts[name] and not dates[date_name]:
+            risks.append("已填%s但无%s，需核对实际发生与套餐归属" % (name, date_name))
+    if amounts["预约爽约费"] and not dates["预约日"]:
+        major.append("已填预约爽约费但无预约日，需核对是否实际缺席及收费授权")
+    class_dates = [dates[name] for name in CLASS_DATES if dates[name]]
+    used_service = bool(class_dates) or bool(dates["书法测评日"]) or (used or 0) > 0
+    if counts["请假次数"] or counts["补课次数"]:
+        risks.append("请假次数与补课次数分别核对，不相互抵销，也不自动调整计费次数")
+    stages = {
+        "未开卡全退": (bool(dates["开卡日"]) or used_service, "未开卡全退遇已开卡、已评估测评、已到课或已用次数，需拆分入会、测评、课程与未发生服务"),
+        "未使用全退": (used_service or (remaining is not None and remaining < (quantity or 0)), "未使用全退遇已评估测评、已到课、已用次数或剩余次数减少，需核对实际使用"),
+        "剩余次数退": (remaining is None, "剩余次数退缺少可核对的剩余次数，需补充会员卡明细"),
+        "有效期卡按剩余天数退": (result["卡类型"] != "期限卡" or original_days is None, "有效期卡按剩余天数退需核对期限卡类型、开卡日、到期日和基准日"),
+        "停课期间不扣次": ((counts["停课期间到课次数"] or 0) > 0, "停课期间不扣次规则与已填停课期间到课次数存在冲突，需核对签到和冻结生效区间"),
+        "请假不扣次": (False, "请假不扣次需核对请假申请、审批、补课安排与会员卡次数流水"),
+        "提前取消免费退": (False, "提前取消免费退需核对取消时点、预约开始时间、改期与爽约规则"),
+        "爽约扣款": (False, "爽约扣款需核对预约、提醒通知、签到和实际服务"),
+        "转班手续费": (False, "转班手续费需核对转班申请、确认、新班级与套餐归属"),
+        "门店停业余额退": (False, "门店停业余额退需核对闭店或搬迁通知、未使用服务与退费方案"),
+    }
+    for applicable_rule in rules:
+        if applicable_rule in stages:
+            conflict, message = stages[applicable_rule]
+            if conflict and applicable_rule not in ("剩余次数退", "有效期卡按剩余天数退"):
+                major.append(message)
+            elif conflict or any(dates.values()):
+                risks.append(message)
+        elif applicable_rule == "需核对原文":
+            risks.append("退费规则需有完整原文，遇已发生服务只拆分，不直接推定全退或全扣")
+    if "提前取消免费退" in rules and any(amounts[name] for name in ("取消手续费", "预约爽约费", "迟到费")) and not used_service:
+        major.append("提前取消免费退规则与已填取消手续费、预约爽约费或迟到费存在冲突，需核对取消时点和收费授权")
+    if "停课期间不扣次" in rules and dates["停课生效日"] and dates["复课日"]:
+        for name in CLASS_DATES:
+            if dates[name] and dates["停课生效日"] <= dates[name] <= dates["复课日"]:
+                major.append("停课期间不扣次规则与%s落在停课区间存在冲突，需核对实际签到" % name)
+    if amounts["转班费"] and not dates["转班生效日"]:
+        risks.append("已填转班费但无转班生效日，需核对转让事实和授权")
+    if dates["开卡日"] and dates["到期日"] and actual_frozen and not dates["停课生效日"]:
+        risks.append("已填实际停课天数但无停课生效日，无法核对冻结区间")
+    for before, after in (("下单日", "预约日"), ("预约日", "入班评估日"), ("预约日", "开卡日"),
+                          ("开卡日", "首次书法课日"), ("开卡日", "首次集训课日"), ("开卡日", "首次小班课日"), ("开卡日", "首次一对一课日"),
+                          ("书法材料领取日", "作品交付日"), ("教材领取日", "作品归还日"),
+                          ("停课申请日", "停课生效日"), ("停课生效日", "复课日"), ("转班申请日", "转班生效日")):
+        if dates[before] and dates[after] and dates[after] < dates[before]:
+            major.append("日期矛盾：%s早于%s" % (after, before))
+    if dates["开卡日"] and dates["到期日"] and dates["开卡日"] > dates["到期日"]:
+        major.append("日期矛盾：到期日早于开卡日")
+    if result["退订原因"] == "健康或安全顾虑":
+        risks.append("健康或安全顾虑只核对预约、评估测评、课程、停课、转班和就医事实，不自行诊断、归责或提供训练建议；紧急危险时先停止活动并联系现场工作人员或急救帮助")
+    evidence = {name: evidence_state(get_text(fields, name)) for name in EVIDENCE_FIELDS}
+    result["证据"] = evidence
+    required = ["服务订单", "服务协议", "付款流水", "会员卡明细"]
+    if unreturned > 0:
+        required.append("退费方案")
+    if refunded > 0:
+        required.append("退款流水")
+    for node_name, evidence_name in (("预约日", "预约记录"), ("开卡日", "到馆记录"), ("入班评估日", "入班评估记录"),
+                                     ("书法测评日", "书法测评记录"), ("首次书法课日", "书法课签到"), ("首次集训课日", "集训课签到"),
+                                     ("首次小班课日", "小班签到"), ("首次一对一课日", "一对一确认"), ("书法材料领取日", "书法材料记录"), ("作品交付日", "作品交付记录"),
+                                     ("教材领取日", "教材领用记录"), ("装裱日", "装裱记录"), ("考级日", "考级报名记录"), ("比赛活动日", "比赛活动确认"),
+                                     ("停课申请日", "停课申请"), ("停课生效日", "停课确认"),
+                                     ("转班申请日", "转班申请"), ("转班生效日", "转班确认"), ("复课日", "复课记录")):
+        if dates[node_name]:
+            required.append(evidence_name)
+    if amounts["入会费"] or dates["入班评估日"]:
+        required.append("入班评估记录")
+    if amounts["书法测评费"] or dates["书法测评日"]:
+        required.append("书法测评记录")
+    if amounts["教材押金"]:
+        required.append("押金凭证")
+    if counts["请假次数"]:
+        required.append("请假记录")
+    if counts["补课次数"]:
+        required.append("补课记录")
+    if amounts["书法材料费"] or equipment_count:
+        required.append("书法材料记录")
+    if amounts["教材费"] or amounts["教材押金"]:
+        required.append("教材领用记录")
+    if amounts["装裱费"] or counts["装裱次数"]:
+        required.append("装裱记录")
+    if equipment_outstanding:
+        required.append("作品归还记录")
+    if dates["作品交付日"]:
+        required.append("作品交付记录")
+    if dates["作品归还日"]:
+        required.append("作品归还记录")
+    if count_gap or freeze_gap or extension_gap or (counts["停课期间到课次数"] or 0) > 0:
+        required.append("停课期间签到")
+    if claimed is not None:
+        required.append("收费明细")
+    if any(amounts[name] for name in EXTRA_COSTS):
+        required.append("平台规则")
+    if result["退订原因"] == "门店停业/搬迁":
+        required.append("门店通知")
+    if result["退订原因"] != "未明确":
+        required.append("沟通记录")
+    if result["卡类型"] == "期限卡" and dates["到期日"]:
+        required.append("课程表")
+    missing = list(dict.fromkeys([name for name in required if evidence.get(name) is not True] + [name for name, status in evidence.items() if status is False]))
+    result["缺失证据"] = missing
+    if missing:
+        risks.append("关键证据缺失或状态待确认：%s" % "、".join(missing))
+    result["重大异常"] = major
+    result["结论"] = "不通过" if major else ("有风险" if risks or missing else "通过")
+    return result
+
+
+def render_report(result, fields, base_date):
+    amounts, fees, dates = result["金额"], result["费用"], result["日期"]
+    for name in ("已付款", "已退款", "现金未退", "定金已付", "机构扣款", "规则扣款", "按机构方案尚待退", "页面显示应退", "卡面金额", "卡余额", "规则扣款差额", "页面应退差额", "扣款超费用参考"):
+        amounts.setdefault(name, None)
+    for name in COST_FIELDS + EXTRA_COSTS + ("八项费用参考合计", "报价测算", "计费数量", "计费单价", "已用次数", "剩余次数", "赠送次数", "次数差额", "停课期间到课次数", "停课天数", "实际停课天数", "停课天数差额", "延期天数", "延期天数差额", "请假次数", "补课次数", "书法材料数量", "已退书法材料数量", "未退书法材料数量", "装裱次数", "原始有效天数", "基准日剩余天数", "剩余天数金额参考"):
+        fees.setdefault(name, None)
+    for name in DATE_FIELDS:
+        dates.setdefault(name, None)
+    institution = get_text(fields, "机构") or "（未填机构）"
+    rule_label = "；".join(result.get("适用规则") or [result["退费规则"]])
+    lines = ["# 书法课程退订退款核查报告", "", "报告基准日：%s" % base_date.isoformat(), "", "## 一、结论摘要", "",
+             "- 综合结论：**%s**" % result["结论"], "- 服务类型：%s" % result["服务类型"], "- 卡类型：%s" % result["卡类型"], "- 订单状态：%s" % result["订单状态"],
+             "- 退订原因：%s" % result["退订原因"], "- 退费规则：%s" % rule_label]
+    for label in ("已付款", "已退款", "现金未退", "机构扣款", "按机构方案尚待退", "规则扣款", "页面显示应退"):
+        lines.append("- %s：%s" % (label, money(amounts[label])))
+    for label, value in (("规则约定扣款差额", amounts["规则扣款差额"]), ("页面应退差额", amounts["页面应退差额"]),
+                         ("八项费用参考合计", fees["八项费用参考合计"]), ("报价测算", fees["报价测算"]), ("卡余额", amounts["卡余额"]),
+                         ("原始有效天数", fees["原始有效天数"]), ("基准日剩余天数", fees["基准日剩余天数"]), ("剩余天数金额参考", fees["剩余天数金额参考"])):
+        lines.append("- %s：%s" % (label, "未计算" if value is None else money(value) if label in ("规则约定扣款差额", "页面应退差额", "八项费用参考合计", "报价测算", "卡余额", "剩余天数金额参考") else "%g天" % value))
+    for label, unit in (("次数差额", "次"), ("停课天数差额", "天"), ("延期天数差额", "天"), ("请假次数", "次"), ("补课次数", "次"), ("书法材料数量", "套"), ("已退书法材料数量", "套"), ("未退书法材料数量", "套"), ("装裱次数", "次")):
+        lines.append("- %s：%s" % (label, "未计算" if fees[label] is None else "%g%s" % (fees[label], unit)))
+    lines += ["- 入班评估、书法测评、书法、集训、小班、一对一、书法材料、交付、教材领用、装裱、考级比赛、停课、转班和归还分别核对；预约不推定开卡或到课，测评不推定正式上课，书法材料不推定课程交付",
+              "- 八项费用参考合计和剩余天数金额参考不自动等于可扣款或法定应退金额"]
+    lines += ["- 重大问题：%s" % item for item in result.get("重大问题", [])]
+    lines += ["- 风险：%s" % item for item in result.get("风险", [])]
+    lines += ["", "## 二、订单与课程时间线", "", "| 项目 | 内容 |", "| --- | --- |", "| 机构 | %s |" % institution,
+              "| 会员卡号或订单号（脱敏） | %s |" % mask_order(get_text(fields, "订单号"))]
+    for name in DATE_FIELDS:
+        lines.append("| %s | %s |" % (name, dates[name] or "未填"))
+    lines += ["", "预约不反推开卡、入班评估、书法测评或到馆；入班评估和书法测评分别取证，且不反推正式课程。书法材料领取确认、作品交付、教材领用、作品归还、装裱、考级比赛、停课申请、停课生效、转班申请、转班生效和复课分别取证。", "",
+              "## 三、付款、退款、卡余额与扣款对照", "", "| 项目 | 金额/状态 |", "| --- | --- |"]
+    for label in ("已付款", "已退款", "现金未退", "机构扣款", "规则扣款", "按机构方案尚待退", "页面显示应退"):
+        lines.append("| %s | %s |" % (label, money(amounts[label])))
+    lines += ["", "现金未退按累计已付款减已退款核算；机构扣款未知时不计算机构方案余额。定金不重复加计；卡余额和赠送次数不直接折现；期限卡剩余天数参考仅按填报日期计算。", "",
+              "| 费用项目 | 填报金额 | 核查口径 |", "| --- | --- | --- |"]
+    for name in COST_FIELDS + EXTRA_COSTS:
+        lines.append("| %s | %s | 核对合同、实际发生、授权与套餐归属 |" % (name, money(fees[name])))
+    lines += ["| 报价测算 | %s | 数量乘单价仅作报价参考 |" % money(fees["报价测算"]),
+              "| 八项费用参考合计 | %s | 不自动等于可扣款 |" % money(fees["八项费用参考合计"]),
+              "| 卡面金额 | %s | 核对有效期与退卡规则 |" % money(amounts["卡面金额"]), "| 卡余额 | %s | 不直接加计现金 |" % money(amounts["卡余额"]), "",
+              "## 四、课程节点与退费核查", "", "- 服务类型：%s；卡类型：%s；订单状态：%s" % (result["服务类型"], result["卡类型"], result["订单状态"]),
+              "- 退订原因：%s；退费规则：%s" % (result["退订原因"], rule_label)]
+    lines += ["- %s" % item for item in result.get("重大问题", []) + result.get("风险", [])]
+    lines += ["", "全退规则须有完整原文；遇到已开卡、已评估测评、已到课或已用次数时只提示拆分，不直接认定全部扣款错误。停课期间到课、请假、补课、停课天数、实际停课天数和延期天数分别核对；书法材料、交付、归还、损坏、教材领用和装裱分别核对，不预设统一退款比例、测评结果或培训效果。", "",
+              "## 五、证据清单与固定", "", "| 证据 | 状态 | 补正动作 |", "| --- | --- | --- |"]
+    for name, value in result["证据"].items():
+        lines.append("| %s | %s | 保留原件与完整上下文 |" % (name, "不适用" if value is None else "已填" if value else "待补"))
+    lines += ["", "保留原始服务订单、课程协议、付款流水、会员卡明细、预约、到馆、入班评估、书法测评、书法、集训、小班、一对一、书法材料合同、交付、教材领用、归还、装裱、考级比赛、停课、转班、复课、请假、补课、退费方案、收费明细和退款凭证。",
+              "姓名、电话、详细住址、健康资料、身体照片和完整支付凭证应按最小必要范围脱敏；本采集表不要求填写健康细节、身体特征、培训内容、账号口令或书法材料序列号，仅向处理费用争议的必要方提供交易与服务事实。", "",
+              "## 六、退款余额与协商文本", "", "本次填报按机构方案尚待退：**%s**。" % money(amounts["按机构方案尚待退"]), "",
+              "该金额不等于法定应退金额；八项费用、附加收费、教材押金、卡余额、赠送次数、次数、有效天数与课程、书法材料、教材领用、归还、装裱、考级比赛节点应分别核对，最终以合同、服务事实和有权机关处理为准。", "", "协商申诉文本：", "",
+              "> 本人通过%s办理%s，会员卡类型为%s，订单号%s，当前状态为%s，退订原因为%s。累计已付款%s、已退款%s，现金未退%s；机构扣款%s，按机构方案尚待退%s。请提供服务订单、课程协议、付款流水、会员卡明细、预约、到馆、入班评估、书法测评、书法、集训、小班、一对一、书法材料合同、作品交付、教材领用、作品归还、装裱、考级比赛、停课、转班、复课、请假、补课、收费明细和扣款依据，分别说明入会、书法测评、书法、集训、小班、一对一、书法材料、教材领用、归还、装裱、停课、转班、补差价及附加费用如何适用，并确认计费次数、已用次数、剩余次数、赠送、开卡日、到期日、停课期间到课、请假补课、实际停课天数、有效期顺延、书法材料数量、交付状态、教材领用起止、归还状态、装裱次数和退款到账日期。" % (institution, result["服务类型"], result["卡类型"], mask_order(get_text(fields, "订单号")), result["订单状态"], result["退订原因"], money(amounts["已付款"]), money(amounts["已退款"]), money(amounts["现金未退"]), money(amounts["机构扣款"]), money(amounts["按机构方案尚待退"])), "",
+              "## 七、机构、平台与投诉路径", "",
+              "1. 向书法培训机构、画室、工作室或平台提交书面核查申请，要求列明预约、入班评估、书法测评、开卡、各类课程、书法材料、交付、教材领用、装裱、考级比赛、停课、转班、复课、请假、补课、归还和退款日期，保存工单号。",
+              "2. 通过原支付渠道发起交易咨询或争议，保留付款订单号与退款流水；次卡或期限卡应同时核对会员卡明细、签到、赠送、请假补课和有效期。",
+              "3. 未解决时向属地市场监管部门或全国12315平台投诉；涉及校外培训、预付消费或门店停业的具体受理口径以当地规定为准。",
+              "4. 服务争议只固定交易和服务事实，由具备相应资质的专业机构和人员判断；本工具不自行诊断、归责、承诺培训效果或赔偿。",
+              "5. 出现人身伤害、教材倾倒、异常位移或其他紧急危险信号时，立即停止活动并联系现场工作人员或急救帮助，不等待退款核查。本工具不提供书法教学、装裱、拆改、训练计划、诊断、用药或居家干预指导。", "",
+              "## 八、待办补正动作", "", "- 对机构扣款超过规则约定扣款的差额提交书面异议",
+              "- 核对计费次数、已用、剩余、赠送、冻结、有效期和转班", "- 核对预约爽约、迟到、取消、升级、停课、转班、教材押金、装裱与平台收费的记录、时间和授权",
+              "- 核对书法材料数量、书法材料、交付、归还、损坏、教材领用和装裱费用", "- 分别核对入班评估、书法测评、书法、集训、小班、一对一、考级比赛、请假与补课记录"]
+    lines += ["- 补充%s" % name for name in result.get("缺失证据", [])]
+    lines += ["- 按机构方案尚待退金额申请退款，并核对到账流水", "", "## 九、边界与纪律", "",
+              "本报告按填报信息本地核算，不连接书法培训机构、平台、支付渠道或监管后台，不修改订单，不发起退款，不提供书法教学、装裱、拆改、训练计划、饮食、诊断、用药或居家干预指导，不判断培训效果、安全状态或健康因果。",
+              "现金未退、报价测算、规则差额、页面差额、押金、卡余额、赠送次数、次数、有效天数和费用参考属于不同核对口径，不直接相加为最终应退金额；退费、健康争议与安全异常分别处理。",
+              "预约不反推开卡、入班评估、书法测评或到馆；评估测评不反推正式上课；书法材料领取确认不反推作品交付，交付不推定归还，课程交付不推定装裱、考级比赛或教材事实；停课申请不反推停课生效，停课生效不反推复课，转班申请不反推转班生效。",
+              "不采集或输出健康细节、身体特征、诊断、身体照片、账号口令或书法材料序列号；本报告不构成法律意见或专业医疗意见，不替代具备相应资质的专业人员、律师、鉴定机构或有权机关。", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="书法课程退订退款核查")
+    parser.add_argument("input", nargs="?", help="信息采集表或文本文件")
+    parser.add_argument("--base", default=datetime.date.today().isoformat(), help="核查基准日 YYYY-MM-DD")
+    parser.add_argument("--out", help="Markdown 报告输出路径")
+    parser.add_argument("--json", nargs="?", const="-", help="输出结构化 JSON；可指定 JSON 文件路径")
+    args = parser.parse_args()
+    try:
+        base_date = datetime.date.fromisoformat(args.base)
+    except ValueError:
+        print("错误：--base 必须是有效的 YYYY-MM-DD", file=sys.stderr)
+        return 2
+    fields = parse_input(args.input)
+    result = analyze(fields, base_date)
+    report = render_report(result, fields, base_date)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(report)
+    if args.json:
+        text = json.dumps(result, ensure_ascii=False, indent=2)
+        if args.json == "-":
+            print(text)
+        else:
+            with open(args.json, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(text + "\n")
+    else:
+        print(report)
+    return 2 if result["结论"] == "待补正" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

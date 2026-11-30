@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="跳台滑雪课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8eaf6"/>
+  <path d="M22 214L112 66h52L74 214z" fill="#c5cae9"/>
+  <path d="M31 214L116 72h48L79 214z" fill="#fff"/>
+  <path d="M25 199h150" stroke="#5c6bc0" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="145" cy="62" r="17" fill="#ffccbc" stroke="#d84315" stroke-width="5"/>
+  <path d="M143 81l-36 28" stroke="#d32f2f" stroke-width="22" stroke-linecap="round"/>
+  <path d="M137 84l-40-15M109 107l37 5" stroke="#ffccbc" stroke-width="9" stroke-linecap="round"/>
+  <path d="M105 108l-30 50M142 112l-12 48" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <path d="M69 151l62 18" stroke="#ef6c00" stroke-width="8" stroke-linecap="round"/>
+  <path d="M123 91l58-34" stroke="#78909c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="208" cy="49" r="31" fill="#3949ab" stroke="#283593" stroke-width="6"/>
+  <path d="M193 49l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

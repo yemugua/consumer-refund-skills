@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="家用充电桩退款核查">
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#0f766e"/>
+  <path d="M47 24h34v62H47z" fill="#f0fdfa"/>
+  <rect x="55" y="34" width="18" height="15" rx="3" fill="#0f766e"/>
+  <path d="M82 46h12c9 0 14 6 14 15v16" fill="none" stroke="#f0fdfa" stroke-width="7" stroke-linecap="round"/>
+  <path d="M103 70h10v16h-10z" fill="#f0fdfa"/>
+  <path d="M60 61l-8 13h10l-5 14 17-19H63l6-8z" fill="#f59e0b"/>
+  <path d="M38 100h52" stroke="#99f6e4" stroke-width="6" stroke-linecap="round"/>
+</svg>

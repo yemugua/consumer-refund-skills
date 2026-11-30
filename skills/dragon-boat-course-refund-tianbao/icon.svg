@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="龙舟课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff3e0"/>
+  <path d="M27 164c31-20 61-20 92 0s61 20 92 0M31 193c30-18 60-18 90 0s60 18 90 0" fill="none" stroke="#0288d1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M48 145l160-13-23 37H73z" fill="#ef6c00" stroke="#bf360c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 143l9-27M175 130l9 27" fill="none" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/>
+  <path d="M96 118l25-39M160 118l-25-39" fill="none" stroke="#455a64" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

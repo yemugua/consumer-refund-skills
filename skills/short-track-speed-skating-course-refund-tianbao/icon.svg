@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="短道速滑课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <path d="M42 82c46 18 76-16 118 0s42 4 58-2M40 186c44-16 76 18 116 0s46-8 62-4" fill="none" stroke="#b3e5fc" stroke-width="17" stroke-linecap="round"/>
+  <path d="M54 172l58-81c8-11 22-10 28 2l31 58" fill="none" stroke="#3949ab" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91 127l54 4" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M167 169l46-31" stroke="#455a64" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 181l52 3" stroke="#455a64" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="205" cy="58" r="32" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M190 58l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

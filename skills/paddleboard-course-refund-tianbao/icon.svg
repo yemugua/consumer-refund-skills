@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="桨板课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e0f2f1"/>
+  <path d="M36 164c31-31 153-31 184 0-31 31-153 31-184 0z" fill="#fff" stroke="#00695c" stroke-width="7"/>
+  <path d="M70 168c28-20 88-20 116 0" fill="none" stroke="#4db6ac" stroke-width="6" stroke-linecap="round"/>
+  <path d="M126 107v64" stroke="#00695c" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="126" cy="77" r="15" fill="#ffcc80" stroke="#e65100" stroke-width="5"/>
+  <path d="M126 97l-15 35 30 10M126 97l23 28" fill="none" stroke="#e65100" stroke-width="8" stroke-linecap="round"/>
+  <path d="M96 106L168 166" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="92" cy="101" rx="13" ry="20" fill="#795548" transform="rotate(-39 92 101)"/>
+  <path d="M56 198c37 13 108 13 144 0" fill="none" stroke="#4db6ac" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="201" cy="61" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 61l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

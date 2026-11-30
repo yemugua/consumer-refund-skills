@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="少儿编程与机器人课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#eef2ff"/>
+  <rect x="20" y="24" width="88" height="58" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="4"/>
+  <path d="M34 40l-9 8 9 8M94 40l9 8-9 8M73 34l-18 28" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 96h36" stroke="#312e81" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="101" cy="94" r="19" fill="#fff" stroke="#4f46e5" stroke-width="4"/>
+  <path d="M92 94l6 6 12-13" fill="none" stroke="#4f46e5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

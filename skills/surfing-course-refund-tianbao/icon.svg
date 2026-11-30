@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="冲浪课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff3e0"/>
+  <path d="M111 36c24 56 25 116 2 176-31-13-47-43-43-88 3-35 17-65 41-88z" fill="#fff" stroke="#ef6c00" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M111 48c14 52 15 105 0 152" fill="none" stroke="#ffb74d" stroke-width="6"/>
+  <path d="M34 186c31-29 63-29 94 0s63 29 94 0" fill="none" stroke="#0288d1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M34 211c31-20 63-20 94 0s63 20 94 0" fill="none" stroke="#4fc3f7" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

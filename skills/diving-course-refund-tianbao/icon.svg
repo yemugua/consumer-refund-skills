@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="潜水课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e0f7fa"/>
+  <circle cx="128" cy="103" r="55" fill="#fff" stroke="#00838f" stroke-width="8"/>
+  <path d="M85 83h86v38H85z" fill="#4dd0e1" stroke="#00838f" stroke-width="6" rx="8"/>
+  <path d="M171 101h25v18h-25" fill="#80deea" stroke="#00838f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M78 159c25-18 75-18 100 0" fill="none" stroke="#00838f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M103 177l25 18 25-18" fill="none" stroke="#00838f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="79" cy="60" r="8" fill="#b2ebf2"/>
+  <circle cx="181" cy="182" r="7" fill="#80deea"/>
+  <circle cx="63" cy="188" r="5" fill="#4dd0e1"/>
+  <circle cx="201" cy="61" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 61l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

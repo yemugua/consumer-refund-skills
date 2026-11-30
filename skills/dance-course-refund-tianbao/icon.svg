@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="舞蹈课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#f4eef4"/>
+  <path d="M64 12 105 25v31c0 26-17 44-41 55-24-11-41-29-41-55V25Z" fill="#673d68"/>
+  <circle cx="64" cy="35" r="8" fill="#f9f3e8"/>
+  <path d="M62 46 48 66l17 8 9-18M54 58 35 52M59 63 46 86M63 73l18 12M68 71l18-9" fill="none" stroke="#f9f3e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m34 82 8-5M88 52l7-8" stroke="#e9b95f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="94" cy="94" r="16" fill="#e9b95f"/>
+  <path d="m86 94 5 5 11-12" fill="none" stroke="#673d68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="咖啡课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#f5ede3"/>
+  <circle cx="99" cy="28" r="12" fill="#e7b96b"/>
+  <path d="M29 47h55v25c0 16-11 27-27 27S29 88 29 72Z" fill="#fff" stroke="#6f4b35" stroke-width="4"/>
+  <path d="M84 53h9c15 0 15 22 0 22h-9" fill="none" stroke="#6f4b35" stroke-width="4"/>
+  <path d="M24 105h82M38 115h55" stroke="#6f4b35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M45 34c-8-9 8-11 0-20M62 34c-8-9 8-11 0-20M79 34c-8-9 8-11 0-20" fill="none" stroke="#b58b61" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="99" cy="89" r="17" fill="#4c9d73" stroke="#fff" stroke-width="4"/>
+  <path d="m91 89 5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

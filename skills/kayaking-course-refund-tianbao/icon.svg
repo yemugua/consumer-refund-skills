@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="皮划艇课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e0f7fa"/>
+  <path d="M34 150c38-32 150-32 188 0-38 32-150 32-188 0z" fill="#fff" stroke="#00838f" stroke-width="7"/>
+  <path d="M77 134l31-42M164 134l-31-42" stroke="#00838f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M50 174c35 20 121 20 156 0" fill="none" stroke="#4dd0e1" stroke-width="7" stroke-linecap="round"/>
+  <path d="M113 107l46 61" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="104" cy="117" rx="17" ry="9" fill="#795548" transform="rotate(52 104 117)"/>
+  <ellipse cx="166" cy="159" rx="17" ry="9" fill="#795548" transform="rotate(52 166 159)"/>
+  <circle cx="201" cy="61" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 61l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

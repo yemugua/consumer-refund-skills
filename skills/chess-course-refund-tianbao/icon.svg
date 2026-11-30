@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="棋类课程退款核查">
+  <rect width="128" height="128" rx="26" fill="#eef1e8"/>
+  <path d="M64 12 104 27v33c0 27-17 45-40 56-23-11-40-29-40-56V27Z" fill="#2f6b55"/>
+  <path d="M39 91h50v10H39zM45 76h38v10H45z" fill="#f6f1df"/>
+  <path d="M51 76c0-8 4-14 12-18l-5-12 12 6 12-6-5 12c8 4 12 10 12 18Z" fill="#f6f1df"/>
+  <circle cx="64" cy="38" r="4" fill="#2f6b55"/>
+  <path d="m40 35 7 7M88 35l-7 7" stroke="#e8c46a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="92" cy="92" r="15" fill="#e8c46a"/>
+  <path d="m85 92 5 5 10-11" fill="none" stroke="#2f6b55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

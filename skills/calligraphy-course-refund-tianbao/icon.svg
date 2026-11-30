@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="书法课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#f4efe4"/>
+  <path d="M128 20l82 31v65c0 50-34 86-82 109-48-23-82-59-82-109V51z" fill="#2f2b26"/>
+  <path d="M58 69h123c14 0 25 11 25 25v87H83c-14 0-25-11-25-25z" fill="#fffaf0"/>
+  <path d="M83 69v112" fill="none" stroke="#d3c4a6" stroke-width="5"/>
+  <path d="M76 95h35M76 117h24M76 139h31" fill="none" stroke="#b9aa8b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M179 43l25 16-88 107-31 10z" fill="#b85c24"/>
+  <path d="M179 43l12 18-24 10z" fill="#efe4cb"/>
+  <path d="M85 176l-7-24 31 10z" fill="#33302b"/>
+  <path d="M180 87c13 16 21 32 21 50 0 18-15 32-34 32s-34-14-34-32c0-15 9-26 20-34 0 12 6 22 15 29 8-16 11-31 12-45z" fill="#b85c24"/>
+  <path d="M181 128c-8 8-11 18-9 29" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="205" cy="192" r="28" fill="#4c9d73"/>
+  <path d="M192 192l9 9 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="壁球课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#ede7f6"/>
+  <ellipse cx="116" cy="143" rx="40" ry="55" transform="rotate(34 116 143)" fill="#424242" stroke="#212121" stroke-width="7"/>
+  <ellipse cx="116" cy="143" rx="27" ry="39" transform="rotate(34 116 143)" fill="none" stroke="#ffca28" stroke-width="5" stroke-dasharray="8 7"/>
+  <path d="M145 105l35-38" fill="none" stroke="#5d4037" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="184" cy="62" rx="23" ry="31" transform="rotate(42 184 62)" fill="#8d6e63" stroke="#4e342e" stroke-width="6"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

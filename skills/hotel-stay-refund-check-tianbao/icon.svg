@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="酒店住宿退订退款核查">
+  <rect width="128" height="128" rx="24" fill="#173f5f"/>
+  <path d="M28 52h72v52H28z" fill="#f4f7fa"/>
+  <path d="M22 48l42-28 42 28" fill="none" stroke="#f6c85f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 76h40M44 91h26" stroke="#20639b" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="96" cy="30" r="17" fill="#e76f51"/>
+  <path d="M88 30h16M96 22v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

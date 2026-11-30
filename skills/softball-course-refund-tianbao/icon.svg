@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="垒球课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e8f5e9"/>
+  <circle cx="112" cy="140" r="62" fill="#d7ff62" stroke="#33691e" stroke-width="7"/>
+  <path d="M72 98c26 18 42 43 44 82M93 82c27 20 44 47 45 83" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round"/>
+  <path d="M150 173l38-38 25 25-38 38-32 5z" fill="#8d6e63" stroke="#4e342e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M163 160l16 16M176 147l16 16" fill="none" stroke="#d7ccc8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

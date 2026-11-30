@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="洗鞋养护退订退款核查">
+  <rect width="256" height="256" rx="48" fill="#0369a1"/>
+  <path d="M48 148c20-10 35-25 49-53 10-20 27-31 47-31 25 0 43 16 64 49l15 23c8 12 3 24-10 28H72c-15 0-25-6-24-16Z" fill="#f0f9ff"/>
+  <path d="M57 181h145M119 73l18 55" stroke="#0369a1" stroke-width="10" stroke-linecap="round"/>
+  <path d="m176 38 30 30m0-30-30 30" stroke="#fbbf24" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="191" cy="53" r="30" fill="none" stroke="#fbbf24" stroke-width="8"/>
+</svg>

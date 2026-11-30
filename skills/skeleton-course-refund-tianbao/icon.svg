@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="钢架雪车课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M25 199c60-22 145-22 206 0" fill="none" stroke="#90caf9" stroke-width="20" stroke-linecap="round"/>
+  <path d="M31 222c62-14 133-14 194 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M49 183l156-19" stroke="#ef6c00" stroke-width="14" stroke-linecap="round"/>
+  <path d="M72 167l104-13" stroke="#455a64" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="118" cy="99" r="19" fill="#ffccbc" stroke="#d84315" stroke-width="5"/>
+  <path d="M132 117l46 26" stroke="#d32f2f" stroke-width="25" stroke-linecap="round"/>
+  <path d="M133 121l-38 25M172 141l29-5" stroke="#ffccbc" stroke-width="10" stroke-linecap="round"/>
+  <path d="M176 143l37 19M136 145l-17 26" stroke="#455a64" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="207" cy="51" r="32" fill="#1565c0" stroke="#0d47a1" stroke-width="6"/>
+  <path d="M192 51l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

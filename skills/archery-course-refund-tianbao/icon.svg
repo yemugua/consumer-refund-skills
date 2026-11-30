@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="射箭课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff8e8"/>
+  <circle cx="92" cy="126" r="58" fill="#ffffff" stroke="#8d6e63" stroke-width="8"/>
+  <circle cx="92" cy="126" r="42" fill="#42a5f5"/>
+  <circle cx="92" cy="126" r="26" fill="#ef5350"/>
+  <circle cx="92" cy="126" r="11" fill="#ffca28"/>
+  <path d="M150 42l-12 92 46-32z" fill="#c8e6c9" stroke="#2e7d32" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M126 202c34-20 58-46 74-82" fill="none" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+  <path d="M140 214l16 16 34-38" fill="none" stroke="#2e7d32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

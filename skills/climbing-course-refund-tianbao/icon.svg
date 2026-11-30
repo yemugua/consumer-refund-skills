@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="攀岩课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#eef4ff"/>
+  <path d="M54 206L78 52h90l34 154z" fill="#d7ccc8" stroke="#6d4c41" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="96" cy="86" r="9" fill="#42a5f5"/>
+  <circle cx="146" cy="112" r="9" fill="#ef5350"/>
+  <circle cx="108" cy="146" r="9" fill="#ffca28"/>
+  <path d="M86 190c22-30 44-52 70-74" fill="none" stroke="#2e7d32" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 110l18 18 34-40" fill="none" stroke="#2e7d32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

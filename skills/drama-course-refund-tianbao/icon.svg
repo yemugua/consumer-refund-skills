@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="戏剧课程退款核查">
+<rect width="128" height="128" rx="26" fill="#fff7ed"/>
+<path d="M24 35c14-12 32-8 40 6 8-14 26-18 40-6v40c-14 9-30 5-40-8-10 13-26 17-40 8Z" fill="#fb923c"/>
+<path d="M38 47c6-4 12-3 16 2-5 6-11 7-16-2Zm52 0c-6-4-12-3-16 2 5 6 11 7 16-2Z" fill="#7c2d12"/>
+<path d="M43 66c7 9 16 11 21 11s14-2 21-11" fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"/>
+<circle cx="96" cy="92" r="22" fill="#fff" stroke="#15803d" stroke-width="5"/>
+<path d="m85 92 7 7 15-17" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

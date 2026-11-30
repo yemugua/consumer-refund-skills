@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="尾波滑水课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e0f7fa"/>
+  <path d="M31 179c35-28 70-28 105 0s70 28 105 0M26 207c36-22 72-22 108 0s72 22 108 0" fill="none" stroke="#0097a7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M63 162l119-20 15 19-122 22z" fill="#fff" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M124 145l23-42" fill="none" stroke="#455a64" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="159" cy="82" r="16" fill="#ffcc80" stroke="#ef6c00" stroke-width="5"/>
+  <path d="M146 100l-22 35 35 7 16-29M138 135l-15 27" fill="none" stroke="#263238" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="201" cy="57" r="34" fill="#2e7d32" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M186 57l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

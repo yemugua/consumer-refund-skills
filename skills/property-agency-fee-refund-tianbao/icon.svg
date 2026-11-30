@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="房屋买卖中介费退还核查">
+  <rect width="128" height="128" rx="28" fill="#eef4fb"/>
+  <path d="M30 57L64 29l34 28v44H30z" fill="#ffffff" stroke="#315f91" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M49 101V73h30v28M43 73h42" fill="#dce9f6" stroke="#315f91" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="102" cy="26" r="19" fill="#e8b44b"/>
+  <path d="M102 17v18m-6-12h12" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M51 54h26" stroke="#315f91" stroke-width="4" stroke-linecap="round"/>
+</svg>

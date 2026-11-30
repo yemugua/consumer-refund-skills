@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="啦啦队课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff3e0"/>
+  <path d="M27 207h202" fill="none" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="104" cy="57" r="17" fill="#ffe0b2" stroke="#ef6c00" stroke-width="6"/>
+  <path d="M84 48q20-22 40 0" fill="none" stroke="#d84315" stroke-width="8" stroke-linecap="round"/>
+  <path d="M103 78l-11 44 28 20 13 49M93 121l-27 10-22 29M108 91l-33-18-21 8M109 92l32 12 29-23M120 141l-13 50 37 20" fill="none" stroke="#1565c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ec407a" stroke="#ad1457" stroke-width="3">
+    <path d="M43 93l8-16 8 16-8 16zM55 77l14-14 12 14-14 14zM67 93l8-16 8 16-8 16zM55 109l14 14 12-14-14-14z"/>
+  </g>
+  <circle cx="200" cy="54" r="29" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M187 54l9 9 18-20" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

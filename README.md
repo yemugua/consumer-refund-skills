@@ -1,6 +1,6 @@
 # 消费者退款核查 Skills
 
-收录 103 个已在本地完成构建、回归测试、包完整性检查和样例运行验证的消费者退款核查技能。
+收录 104 个已在本地完成构建、回归测试、包完整性检查和样例运行验证的消费者退款核查技能。
 
 每个技能保留完整八文件发布包：`SKILL.md`、`overview.md`、`icon.svg`、两份规则、Python 脚本和两份模板。
 
@@ -118,3 +118,4 @@
 | `roller-skating-course-refund-tianbao` | 轮滑课程退订退款核查 | 1.0.0 |
 | `skateboard-course-refund-tianbao` | 滑板课程退订退款核查 | 1.0.0 |
 | `parkour-course-refund-tianbao` | 跑酷课程退订退款核查 | 1.0.0 |
+| `cheerleading-course-refund-tianbao` | 啦啦队课程退订退款核查 | 1.0.0 |

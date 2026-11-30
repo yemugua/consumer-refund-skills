@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="露营装备退款核查">
+  <rect width="128" height="128" rx="26" fill="#eef7f0"/>
+  <path d="M18 91 48 42l30 49Z" fill="#3d7b57"/>
+  <path d="m48 42 14 49H34Z" fill="#286043"/>
+  <path d="m67 91 22-35 22 35Z" fill="#8bbf76"/>
+  <path d="M64 26v24M55 35h18" stroke="#a66b32" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="107" cy="25" r="18" fill="#fff" stroke="#2f7d4e" stroke-width="4"/>
+  <path d="m98 25 6 6 12-14" fill="none" stroke="#2f7d4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 99h90" stroke="#9bbda4" stroke-width="5" stroke-linecap="round"/>
+</svg>

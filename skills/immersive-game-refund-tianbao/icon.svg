@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="密室剧本杀桌游退款核查">
+  <rect width="256" height="256" rx="48" fill="#172554"/>
+  <path d="M56 82h144v106H56z" fill="#1e3a8a" stroke="#93c5fd" stroke-width="8"/>
+  <path d="M80 82V60h96v22" fill="none" stroke="#bfdbfe" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="98" cy="132" r="12" fill="#fbbf24"/>
+  <path d="M132 118h42v28h-42z" fill="#dbeafe"/>
+  <path d="M142 126h22M142 136h14" stroke="#1e40af" stroke-width="6" stroke-linecap="round"/>
+  <path d="M79 170h98" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="188" cy="190" r="38" fill="#22c55e" stroke="#ffffff" stroke-width="6"/>
+  <path d="M172 190l11 11 22-25" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

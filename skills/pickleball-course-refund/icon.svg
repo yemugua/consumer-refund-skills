@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="匹克球课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M25 199c60-22 145-22 206 0" fill="none" stroke="#90caf9" stroke-width="20" stroke-linecap="round"/>
+  <path d="M31 222c62-14 133-14 194 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 184l163-19" stroke="#ef6c00" stroke-width="14" stroke-linecap="round"/>
+  <path d="M74 153l100-12 18 35-117 14z" fill="#d32f2f" stroke="#b71c1c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M82 154l93-10M89 178l91-11" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="123" cy="92" r="19" fill="#ffccbc" stroke="#d84315" stroke-width="5"/>
+  <path d="M135 111l34 35" stroke="#d32f2f" stroke-width="25" stroke-linecap="round"/>
+  <path d="M133 115l-35 23M165 145l29-4" stroke="#ffccbc" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="207" cy="51" r="32" fill="#1565c0" stroke="#0d47a1" stroke-width="6"/>
+  <path d="M192 51l10 10 21-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

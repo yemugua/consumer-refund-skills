@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="滑板课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#e3f2fd"/>
+  <path d="M48 174c34-13 126-13 160 0" fill="none" stroke="#90caf9" stroke-width="16" stroke-linecap="round"/>
+  <path d="M34 133c22-15 166-15 188 0l-10 19c-20-9-148-9-168 0z" fill="#ffffff" stroke="#1565c0" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M57 153v17M199 153v17" fill="none" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M63 168h29M164 168h29" fill="none" stroke="#ef6c00" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="67" cy="189" r="17" fill="#ffcc80" stroke="#ef6c00" stroke-width="6"/>
+  <circle cx="189" cy="189" r="17" fill="#ffcc80" stroke="#ef6c00" stroke-width="6"/>
+  <circle cx="201" cy="58" r="29" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M188 58l9 9 18-20" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

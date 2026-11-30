@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="演出票务退款核查">
+  <rect width="128" height="128" rx="26" fill="#eef3fc"/>
+  <path d="M22 29h84v20a8 8 0 0 0 0 16v20a8 8 0 0 0 0 16v16H22V93a10 10 0 0 0 0-20V49a10 10 0 0 0 0-20Z" fill="#4668a8"/>
+  <path d="M35 42h58M35 52h36" stroke="#dce7ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
+  <path d="M22 68h84" stroke="#dce7ff" stroke-width="4"/>
+  <circle cx="101" cy="100" r="21" fill="#fff" stroke="#2f7d4e" stroke-width="4"/>
+  <path d="m91 100 7 7 14-16" fill="none" stroke="#2f7d4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

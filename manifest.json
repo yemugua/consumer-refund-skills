@@ -918,5 +918,13 @@
     "description": "用于帐篷、天幕、桌椅、睡袋、炉具、照明、收纳和营地车等露营装备租赁，以及露营场地和户外体验的取消、改期、归还、押金和扣款争议。租金、配送、清洁、延期、损坏、丢失、装备使用和平台费用分列，不连接机构或支付平台。",
     "category": "life-service",
     "archive_sha256": "0fbae70fb2ba8b613c7d94023a238c56592b04ddabe201c381b43a8d137598e2"
+  },
+  {
+    "slug": "performance-ticket-refund-tianbao",
+    "name": "演出票务退订退款核查",
+    "version": "1.0.0",
+    "description": "用于演唱会、音乐会、话剧、音乐节、Livehouse、脱口秀、体育赛事、马拉松和展览演艺的取消、改期、退票、押金和扣款争议。票款、服务费、配送、选座、保险、改期、退票和平台费用分列，不连接机构或支付平台。",
+    "category": "life-service",
+    "archive_sha256": "362587c18ce83e3b80d4b7ca3c5aeeba43d1d15f7612c162bf5839980c94808d"
   }
 ]

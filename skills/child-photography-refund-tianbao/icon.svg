@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="儿童摄影退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff4f8"/>
+  <circle cx="124" cy="124" r="88" fill="#ffffff" stroke="#d86b9b" stroke-width="8"/>
+  <path d="M76 82h104v112H76z" fill="#fbe1ec" stroke="#8d3d61" stroke-width="7"/>
+  <circle cx="128" cy="121" r="24" fill="#ffffff" stroke="#8d3d61" stroke-width="7"/>
+  <path d="M92 174c8-26 22-35 36-35s28 9 36 35" fill="#ffffff" stroke="#8d3d61" stroke-width="7"/>
+  <path d="M76 102h104" stroke="#8d3d61" stroke-width="7"/>
+  <circle cx="202" cy="46" r="25" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M190 46l8 8 17-19" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="乐器租赁退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff8ed"/>
+  <circle cx="126" cy="124" r="88" fill="#ffffff" stroke="#d9a441" stroke-width="8"/>
+  <path d="M88 56h72v44c0 22-16 36-36 36S88 122 88 100V56z" fill="#f7dfae" stroke="#8a5a13" stroke-width="7"/>
+  <path d="M88 70H58v22c0 18 12 30 30 30M160 70h30v22c0 18-12 30-30 30" fill="none" stroke="#8a5a13" stroke-width="7"/>
+  <path d="M108 136v52M140 136v52M98 188h60" fill="none" stroke="#8a5a13" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="202" cy="46" r="25" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M190 46l8 8 17-19" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/>
+</svg>

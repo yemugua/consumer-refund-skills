@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="空手道课程退款核查">
+  <rect width="256" height="256" rx="56" fill="#fff3e0"/>
+  <circle cx="128" cy="127" r="91" fill="#fff8ee" stroke="#ffcc80" stroke-width="8"/>
+  <path d="M27 207h202" fill="none" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="116" cy="52" r="16" fill="#ffe0b2" stroke="#ef6c00" stroke-width="6"/>
+  <path d="M116 73l-11 43 31 18 12 53M106 113l-28 10-18 29M112 88l-35-7-17 14M117 90l29 13 25-16M131 135l-10 52 37 20" fill="none" stroke="#1565c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M101 72l17 7 17-7M99 111l18 8" fill="none" stroke="#d84315" stroke-width="8" stroke-linecap="round"/>
+  <path d="M72 98l18 14-13 23" fill="none" stroke="#6d4c41" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="199" cy="53" r="29" fill="#ffffff" stroke="#2e7d32" stroke-width="6"/>
+  <path d="M186 53l9 9 18-20" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
